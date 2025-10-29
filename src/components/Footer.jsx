@@ -6,9 +6,7 @@ import { ref,push } from 'firebase/database'
 
 import axios from 'axios'
 export const Footer = ({ logo }) => {
-  useEffect(()=>{
-    axios.get('http://localhost/3000');
-  })
+ 
   const list = useContext(menuContext);
   const [chatdata,setchatData]=useState({
        chat_name:'',
@@ -22,7 +20,8 @@ export const Footer = ({ logo }) => {
    });
   }
  const SubmitData = (eV) => {
-  
+  e.preventDefault();
+
   push(ref(database, 'chat_data'), {
     name: chatdata.chat_name,
     email: chatdata.chat_email,

@@ -14,9 +14,9 @@ import Home from './components/Home';
 import Who from './components/Who';
 import database from './firebase'
 import { ref,push } from 'firebase/database'
-
 import   {ToastContainer} from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css';
+import Form from './components/Form';
 
 function App() {
   const menuItem = ['Home', 'About us', 'Who we are', 'Contact us'];
@@ -24,7 +24,7 @@ function App() {
   return (
     <menuContext.Provider value={menuItem}>
       <Router>
-        <Header logo={logo} />
+        <Header logo={logo} listItems={menuItem}/>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

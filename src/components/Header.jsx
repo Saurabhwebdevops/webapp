@@ -1,30 +1,35 @@
-        import React from 'react'
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom';
+import Form from './Form';
 
-
-        export const Header = ({logo}) => {
-            const listItems=['Home','About us','Who we are','Contact us'];
-        return (
-            <div className='navbar-container'>
+export const Header = ({ logo }) => {
+    const listItems = [
+        { name: 'Home', path: '/' },
+        { name: 'About us', path: '/about' },
+        { name: 'Who we are', path: '/who-we-are' },
+        { name: 'Contact us', path: '/contact' }
+    ];
+    const[show,setShow]=useState('');
+    return (
+        <div className='navbar-container'>
             <div className='logo-area'>
-            <img src={logo} alt="website-logo"  width={200}/>           
+                <img src={logo} alt="website-logo" width={200} />
             </div>
             <div className='navbar-menu-item'>
                 <ul className="menu-list">
-                    {
-                    listItems.map((item,key)=>{
-                        return <li key={key}><a>{item}</a></li>
-                    })
-                    }
-                    <button className='enquiry--btn'>Enquiry Now</button>
+                    {listItems.map((item, key) => (
+                        <li key={key}>
+                            <Link to={item.path}>{item.name}</Link>
+                        </li>
+                    ))}
+                    <button className='enquiry--btn' onClick={(e) => {
+                        setShow('flex');
+                    }}>Enquiry Now</button>
                 </ul>
-                <ul>
-                    {listItems.map((it)=>{
-                        return <p>{it}</p>
-                    })}
-                </ul>
-                   
-            </div>   
-
+ 
             </div>
-        )
-        }
+            <Form visible={show} set={()=>{setShow('none')}}/>
+
+        </div>
+    )
+}
